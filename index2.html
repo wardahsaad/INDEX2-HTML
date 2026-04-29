@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Up Roblox</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      color: white;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #111 0%, #23002e 45%, #ff2f92 100%);
+      padding: 20px 0;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* EFEK BUIH / BUBBLE BACKGROUND */
+    .background-effect {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -120px;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      animation: naik 12s infinite ease-in;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.25);
+    }
+
+    .bubble:nth-child(1) {
+      left: 10%;
+      width: 35px;
+      height: 35px;
+      animation-duration: 10s;
+    }
+
+    .bubble:nth-child(2) {
+      left: 25%;
+      width: 55px;
+      height: 55px;
+      animation-duration: 14s;
+      animation-delay: 2s;
+    }
+
+    .bubble:nth-child(3) {
+      left: 45%;
+      width: 25px;
+      height: 25px;
+      animation-duration: 9s;
+      animation-delay: 1s;
+    }
+
+    .bubble:nth-child(4) {
+      left: 65%;
+      width: 70px;
+      height: 70px;
+      animation-duration: 16s;
+      animation-delay: 3s;
+    }
+
+    .bubble:nth-child(5) {
+      left: 80%;
+      width: 45px;
+      height: 45px;
+      animation-duration: 11s;
+      animation-delay: 2s;
+    }
+
+    .bubble:nth-child(6) {
+      left: 90%;
+      width: 28px;
+      height: 28px;
+      animation-duration: 13s;
+      animation-delay: 4s;
+    }
+
+    @keyframes naik {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-110vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      width: 420px;
+      max-width: 95%;
+      margin: auto;
+      background: rgba(27, 27, 27, 0.95);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(255, 47, 146, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      z-index: 2;
+    }
+
+    .banner {
+      width: 100%;
+      height: 190px;
+      background: linear-gradient(135deg, #ff2f92, #751aff, #111);
+      position: relative;
+      display: flex;
+      align-items: end;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .banner::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      top: -120px;
+      right: -90px;
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    /* EFEK GELOMBANG */
+    .wave {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 200%;
+      height: 70px;
+      background: rgba(27, 27, 27, 0.95);
+      border-radius: 50% 50% 0 0;
+      animation: waveMove 5s infinite linear;
+      z-index: 1;
+    }
+
+    .wave2 {
+      position: absolute;
+      bottom: 10px;
+      left: -50%;
+      width: 200%;
+      height: 65px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50% 50% 0 0;
+      animation: waveMove 7s infinite linear reverse;
+      z-index: 1;
+    }
+
+    @keyframes waveMove {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-25%);
+      }
+    }
+
+    .title {
+      position: relative;
+      z-index: 3;
+      margin-bottom: 35px;
+    }
+
+    .title h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .title p {
+      margin: 6px 0 0;
+      color: #eeeeee;
+      font-size: 14px;
+    }
+
+    form {
+      padding: 20px;
+    }
+
+    .box {
+      background: #242424;
+      padding: 16px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    h2 {
+      color: #ff5faf;
+      font-size: 18px;
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: #dddddd;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #444;
+      background: #111;
+      color: white;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #ff4fa3;
+      box-shadow: 0 0 8px rgba(255, 79, 163, 0.4);
+    }
+
+    .warning {
+      background: #3a1628;
+      padding: 11px;
+      border-radius: 10px;
+      color: #ffd6ea;
+      font-size: 13px;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    .checkbox {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    .checkbox input {
+      width: auto;
+      margin-top: 3px;
+    }
+
+    .checkbox label {
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .review {
+      background: #242424;
+      padding: 15px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .review span {
+      color: #aaaaaa;
+      font-size: 13px;
+    }
+
+    .stars {
+      color: gold;
+      font-size: 20px;
+      letter-spacing: 1px;
+    }
+
+    .tab {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .tab div {
+      flex: 1;
+      text-align: center;
+      background: #333;
+      padding: 10px;
+      border-radius: 10px;
+      color: #bbbbbb;
+      font-size: 14px;
+    }
+
+    .tab .active {
+      background: #ff2f92;
+      color: white;
+      font-weight: bold;
+    }
+
+    .nominal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .nominal-card {
+      background: #111;
+      border: 1px solid #444;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nominal-card:hover {
+      border-color: #ff2f92;
+      transform: translateY(-3px);
+      box-shadow: 0 0 10px rgba(255, 47, 146, 0.25);
+    }
+
+    .nominal-card input {
+      display: none;
+    }
+
+    .nominal-card:has(input:checked) {
+      border-color: #ff2f92;
+      background: #2a0f20;
+    }
+
+    .nominal-card h3 {
+      margin: 5px 0;
+      font-size: 17px;
+    }
+
+    .nominal-card p {
+      margin: 5px 0;
+      color: #aaa;
+      font-size: 12px;
+    }
+
+    .harga {
+      color: #ff5faf;
+      font-weight: bold;
+      margin-top: 6px;
+    }
+
+    .payment {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .payment label {
+      background: #111;
+      padding: 11px;
+      text-align: center;
+      border-radius: 10px;
+      border: 1px solid #444;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .payment label:hover {
+      border-color: #ff2f92;
+    }
+
+    .payment input {
+      display: none;
+    }
+
+    .payment label:has(input:checked) {
+      background: #2a0f20;
+      border-color: #ff2f92;
+      color: #ffb8da;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff2f92, #c800ff);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+      transform: scale(1.01);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #999;
+      padding: 0 20px 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BUIH BACKGROUND -->
+  <div class="background-effect">
+    <span class="bubble"></span>
+    <span class="bubble"></span>
+    <span class="bubble"></span>
+    <span class="bubble"></span>
+    <span class="bubble"></span>
+    <span class="bubble"></span>
+  </div>
+
+  <div class="container">
+
+    <div class="banner">
+      <div class="title">
+        <h1>Roblox Top Up</h1>
+        <p>Top Up Robux Cepat, Aman, dan Terpercaya</p>
+      </div>
+
+      <!-- GELOMBANG -->
+      <div class="wave"></div>
+      <div class="wave2"></div>
+    </div>
+
+    <form>
+
+      <div class="box">
+        <h2>Masukkan Detail Akun</h2>
+
+        <label for="username">Username Roblox</label>
+        <input type="text" id="username" name="username" placeholder="Masukkan username Roblox" required>
+
+        <label for="wa">No WhatsApp Aktif</label>
+        <input type="tel" id="wa" name="wa" placeholder="Contoh: 08xxxxxxxxxx" required>
+
+        <label for="robux">Sisa Robux Saat Ini</label>
+        <input type="number" id="robux" name="robux" placeholder="Masukkan sisa Robux">
+
+        <div class="warning">
+          Catatan: Jangan memasukkan password, kode backup, OTP, atau kode verifikasi akun ke website mana pun.
+        </div>
+
+        <div class="checkbox">
+          <input type="checkbox" id="setuju" required>
+          <label for="setuju">Saya setuju dengan syarat dan ketentuan yang berlaku.</label>
+        </div>
+      </div>
+
+      <div class="review">
+        <div>
+          <b>Ulasan Pengguna</b><br>
+          <span>5.0 / 5 dari 1K+ ulasan</span>
+        </div>
+        <div class="stars">★★★★★</div>
+      </div>
+
+      <div class="box">
+        <div class="tab">
+          <div class="active">Top-up</div>
+          <div>Deskripsi</div>
+        </div>
+
+        <h2>Pilih Nominal</h2>
+
+        <div class="nominal-grid">
+
+          <label class="nominal-card">
+            <input type="radio" name="nominal" value="80 Robux" required>
+            <h3>80 Robux</h3>
+            <p>Estimasi 5-60 menit</p>
+            <div class="harga">Rp 14.700</div>
+          </label>
+
+          <label class="nominal-card">
+            <input type="radio" name="nominal" value="160 Robux">
+            <h3>160 Robux</h3>
+            <p>Estimasi 5-60 menit</p>
+            <div class="harga">Rp 29.480</div>
+          </label>
+
+          <label class="nominal-card">
+            <input type="radio" name="nominal" value="240 Robux">
+            <h3>240 Robux</h3>
+            <p>Estimasi 5-60 menit</p>
+            <div class="harga">Rp 44.880</div>
+          </label>
+
+          <label class="nominal-card">
+            <input type="radio" name="nominal" value="320 Robux">
+            <h3>320 Robux</h3>
+            <p>Estimasi 5-60 menit</p>
+            <div class="harga">Rp 59.840</div>
+          </label>
+
+          <label class="nominal-card">
+            <input type="radio" name="nominal" value="400 Robux">
+            <h3>400 Robux</h3>
+            <p>Estimasi 5-60 menit</p>
+            <div class="harga">Rp 70.400</div>
+          </label>
+
+          <label class="nominal-card">
+            <input type="radio" name="nominal" value="800 Robux">
+            <h3>800 Robux</h3>
+            <p>Estimasi 5-60 menit</p>
+            <div class="harga">Rp 135.300</div>
+          </label>
+
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Metode Pembayaran</h2>
+
+        <div class="payment">
+          <label>
+            <input type="radio" name="metode" value="QRIS" required>
+            QRIS
+          </label>
+
+          <label>
+            <input type="radio" name="metode" value="E-Wallet">
+            E-Wallet
+          </label>
+
+          <label>
+            <input type="radio" name="metode" value="Bank">
+            Bank
+          </label>
+        </div>
+
+        <label for="kontak">Kontak yang Dapat Dihubungi</label>
+        <input type="tel" id="kontak" name="kontak" placeholder="Masukkan nomor telepon aktif" required>
+
+        <button type="submit">Pesan Sekarang</button>
+      </div>
+
+    </form>
+
+    <div class="footer">
+      © 2026 Roblox Top Up Store | Tampilan Simulasi Pembelajaran
+    </div>
+
+  </div>
+
+</body>
+</html>
